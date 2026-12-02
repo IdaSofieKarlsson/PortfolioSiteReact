@@ -1,39 +1,32 @@
-import ProjectProfile from '../Components/ProjectProfile.jsx';
-import screenshotconsole1 from '../assets/js-lesson-1-console.png';
-import screenshotconsole5 from '../assets/js-lesson-5-console.png';
-import screenshotconsole7 from '../assets/js-lesson-7-console.png';
-import screenshotcode1 from '../assets/js-lesson-1-code.png';
-import screenshotcode5 from '../assets/js-lesson-5-code.png';
-import screenshotcode7 from '../assets/js-lesson-7-code.png';
-import { useState } from "react";
+import Header from '../Components/Header';
+import ProjectProfile from '../Components/ProjectProfile';
+import projects from '../data/projects';
+import '../Styles/Portfolio.css';
 
+// The portfolio page. It does not contain any project data itself:
+// it loops over the list in src/data/projects.js and shows one card per project.
+// Add a project to that list and it appears here automatically.
 function Portfolio() {
-  
-  const [showPortfolio, setShowPortfolio] = useState(false);
-
   return (
-    <div>
-        <p>This is my portfolio</p>
-        <button className="portfolio-btn" onClick={() => setShowPortfolio(!showPortfolio)}>Show/Close Portfolio</button>
-        {showPortfolio && <div className="div-projects">
-            <ProjectProfile title='JS-assignment01' linkRepo='https://github.com/IdaSofieKarlsson/JS-assignment01' isCollaboration={false}
-            screenshotconsole={screenshotconsole1} screenshotcode={screenshotcode1}
-            techUsed='javascript' description='A very small, but significant first step: the very first project in any langue must be to print/log "Hello, World".'
-            projectDoes='Logs Hello World, performs basic arithmetic operations' projectSkills='Intro to js, variables and operators'
-            challenges='An easy introduction, the challenge is mostly to not get terrified by js..' />
-    
-            <ProjectProfile title='JS-assignment05' linkRepo='https://github.com/IdaSofieKarlsson/js-assignment05' isCollaboration={false}
-            screenshotconsole={screenshotconsole5} screenshotcode={screenshotcode5}
-            techUsed='javascript' description='The introduction to objects in js, a very simple bank app.' projectDoes='The user can display account balance, withdraw money etc., and there is also a log-out function.' 
-            projectSkills='Object, variables and functions to objects' challenges='This was difficult, but very satisfying to solve.'/>
-    
-            <ProjectProfile title='JS-assignment07' linkRepo='https://github.com/IdaSofieKarlsson/Typing-game-master-js-assignment07' isCollaboration={false}
-            screenshotconsole={screenshotconsole7} screenshotcode={screenshotcode7}
-            techUsed='javascript, HTML' description='The first project on the actual website, a game where you practice to type fast.' projectDoes='By use of the DOM, an interactive website' 
-            projectSkills='DOM' challenges='This was very challenging. I will later on expand the project with more features. '/>
-        </div>}
-        
-    </div>
+    <>
+      <Header
+        title="Portfolio"
+        intro="A selection of my projects, newest first. Scroll down to see the older ones."
+      />
+
+      <section className="section">
+        <div className="container">
+          {/* .map() makes one <ProjectProfile> for every project in the list.
+              The grid in Portfolio.css gives 1 column on mobile, 2 on tablet and 3 on desktop,
+              no matter how many projects there are. */}
+          <div className="project-grid">
+            {projects.map((project) => (
+              <ProjectProfile key={project.id} project={project} />
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
 

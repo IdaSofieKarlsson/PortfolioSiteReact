@@ -1,0 +1,29 @@
+/* ==========================================================================
+   Header.css - the big heading at the top of each page
+   ========================================================================== */
+
+.page-header {
+  padding: 48px 0 16px;
+}
+
+.page-header__title {
+  margin-bottom: 0;
+}
+
+.page-header__intro {
+  max-width: 40rem;
+  color: var(--color-text-muted);
+  font-size: 1.1rem;
+}
+
+/* Link that scrolls down to the Contact section */
+.page-header__contact {
+  display: inline-block;
+  padding: 8px 0;
+  font-weight: 600;
+}
+
+/* The little arrow after the link text (added with CSS so it is not read aloud) */
+.page-header__contact::after {
+  content: ' ↓';
+}

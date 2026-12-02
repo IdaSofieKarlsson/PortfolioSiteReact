@@ -1,0 +1,49 @@
+/* ==========================================================================
+   Contact.css - the contact section above the footer
+   ========================================================================== */
+
+.contact {
+  /* Sits above the sticky menu when you jump here with a #contact link */
+  scroll-margin-top: 64px;
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+}
+
+/* Text on the left, contact details on the right. On narrow screens they wrap
+   and end up under each other. flex: 1 1 320px means "grow and shrink, but
+   try to be 320px wide". */
+.contact__inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px 64px;
+  padding-top: 56px;
+  padding-bottom: 56px;
+}
+
+.contact__text {
+  flex: 1 1 320px;
+}
+
+.contact__list {
+  display: flex;
+  flex: 1 1 320px;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Small grey label above each link ("Email", "LinkedIn", ...) */
+.contact__label {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Long addresses are allowed to break so they never push the page wider than the screen */
+.contact__list a {
+  overflow-wrap: anywhere;
+}

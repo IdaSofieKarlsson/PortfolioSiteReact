@@ -1,0 +1,58 @@
+/* ==========================================================================
+   Timeline.css - vertical list with a line down the side
+   Used for work experience and education.
+   ========================================================================== */
+
+/* The vertical line is the left border of the list */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-width: 48rem;
+  margin: 0;
+  padding: 0 0 0 28px;
+  border-left: 2px solid var(--color-primary);
+  list-style: none;
+}
+
+.timeline__item {
+  position: relative; /* so the dot can be placed relative to the item */
+}
+
+/* The dot on the line. It is drawn with CSS (::before), not in the HTML. */
+.timeline__item::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: -36px; /* 28px padding + 2px border/2 + half the dot's width */
+  width: 14px;
+  height: 14px;
+  background-color: var(--color-accent);
+  border: 2px solid var(--color-primary);
+  border-radius: 50%;
+}
+
+.timeline__period {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.timeline__title {
+  margin: 2px 0 0;
+}
+
+.timeline__place {
+  margin: 0 0 8px;
+  color: var(--color-text-muted);
+}
+
+.timeline__points {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.timeline__points li {
+  margin-bottom: 4px;
+}

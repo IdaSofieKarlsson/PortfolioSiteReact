@@ -1,44 +1,80 @@
 import { useState } from 'react';
+import PopupProject from './PopupProject.jsx';
 import '../Styles/ProjectProfile.css';
-import PopupProject from '../Components/PopupProject.jsx';
 
-function ProjectProfile(props) {
-    
-    const [popupInfo, setPopupInfo] = useState({
-    title: 'a',
-    linkRepo: 'b',
-    langues: 'c',
-    projectDoes: 'd',
-    projectSkills: 'e',
-    });
-    
-    const [isOpen, setIsOpen] = useState(false);
+// ONE project card. This is the template every project uses: the Portfolio
+// page loops over the list in src/data/projects.js and renders one
+// <ProjectProfile /> for each project.
+//
+// Usage:
+//   <ProjectProfile project={projectObject} />
+function ProjectProfile({ project }) {
+  // Pull the values we need out of the project object
+  const { title, description, tech, repoUrl, liveUrl, images } = project;
 
-    const closePopup = () => {
-        setIsOpen(false);
-    };
+  // isOpen remembers whether the details window is open
+  const [isOpen, setIsOpen] = useState(false);
 
-    return (
-        <div className='project'>
-            <h3>Project name: </h3>
-            <button onClick={() => setIsOpen(true)}>Show technical details</button>
-            <h1 className='project-title'>{props.title}</h1>
-            <img className='img' src={props.screenshotconsole} alt="screenshot console" />
-            <img className='img' src={props.screenshotcode} alt="screenshoot code" />
-            <a href={props.linkRepo} target='_blank'>Github repo</a>
-            <h3 className='h3-title'>Tech used: {props.techUsed}</h3>
-            <p className='p-description'>{props.description}</p>
-            <ul>
-                <li>{props.projectDoes}</li>
-                <li>{props.projectSkills}</li>
-                <li>{props.isCollaboration ? "This was a collaboration" : "This was not a collaboration"}</li>
-                <li>{props.challenges}</li>
-            </ul>
-            {isOpen && <PopupProject title={popupInfo.title} linkRepo={popupInfo.linkRepo} langues={popupInfo.langues} 
-            projectDoes={popupInfo.projectDoes} projectSkills={popupInfo.projectSkills}
-            onClick={closePopup}/>}
+  return (
+    <article className="project-card">
+      {/* Card image: the first screenshot, or a grey box if there is none */}
+      <div className="project-card__media">
+        {images && images.length > 0 ? (
+          <img src={images[0]} alt={`Screenshot of ${title}`} />
+        ) : (
+          <span className="project-card__no-image">No screenshot yet</span>
+        )}
+      </div>
+
+      <div className="project-card__body">
+        <h3 className="project-card__title">{title}</h3>
+        <p className="project-card__description">{description}</p>
+
+        {/* One small tag for each technology */}
+        <ul className="project-card__tech" aria-label="Technologies used">
+          {tech.map((item) => (
+            <li key={item} className="tag">
+              {item}
+            </li>
+          ))}
+        </ul>
+
+        {/* margin-top: auto in the CSS pushes the buttons to the bottom of the card,
+            so all buttons line up even if the descriptions have different lengths */}
+        <div className="project-card__actions">
+          <button
+            type="button"
+            className="button button--primary"
+            onClick={() => setIsOpen(true)}
+          >
+            Details
+          </button>
+          <a
+            href={repoUrl}
+            className="button button--outline"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+          {/* The live demo button only appears if the project has a liveUrl */}
+          {liveUrl && (
+            <a
+              href={liveUrl}
+              className="button button--outline"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Live demo
+            </a>
+          )}
         </div>
-    )
-};
+      </div>
+
+      {/* The details window, only rendered while isOpen is true */}
+      {isOpen && <PopupProject project={project} onClose={() => setIsOpen(false)} />}
+    </article>
+  );
+}
 
 export default ProjectProfile;

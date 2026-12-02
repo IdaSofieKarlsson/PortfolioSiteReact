@@ -1,0 +1,60 @@
+/* ==========================================================================
+   Pages.css - styles shared by About me, Skills and education, and Work experience
+   ========================================================================== */
+
+/* Heading inside a page section (the page's own big heading is in Header.css) */
+.section__title {
+  margin-bottom: 0;
+}
+
+/* Extra space above a second heading further down the same page */
+.section__title--spaced {
+  margin-top: 56px;
+}
+
+/* ---------- About me ---------- */
+
+.about-text {
+  max-width: 44rem;
+  margin-bottom: 48px;
+}
+
+/* Auto-fit grid: as many columns as fit, each at least 260px wide and sharing
+   the space equally. On a phone that means one column, on a desktop three. */
+.strength-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+/* Golden bar at the top of each strength card */
+.strength-card {
+  border-top: 4px solid var(--color-accent);
+}
+
+.strength-card p {
+  margin: 0;
+}
+
+/* ---------- Skills ---------- */
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+/* Green bar at the top of each skill group */
+.skill-group {
+  border-top: 4px solid var(--color-primary);
+}
+
+/* The tags wrap onto new lines when there are many */
+.skill-group__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

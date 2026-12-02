@@ -1,0 +1,28 @@
+/* ==========================================================================
+   Portfolio.css - the grid of project cards
+   Works for 3 projects or 30: the cards wrap onto new rows and the page
+   simply gets longer, so you scroll down with the scrollbar on the right.
+   ========================================================================== */
+
+/* Mobile: one project per row */
+.project-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+/* Tablet: two per row.
+   minmax(0, 1fr) means "equal width columns that are allowed to shrink", which
+   stops long words from pushing a column wider than the others. */
+@media (min-width: 640px) {
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Desktop: three per row */
+@media (min-width: 1024px) {
+  .project-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

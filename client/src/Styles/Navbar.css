@@ -1,0 +1,108 @@
+/* ==========================================================================
+   Navbar.css - the menu at the top
+   Mobile first: the small-screen layout is written first, then the
+   @media rule at the bottom changes it for larger screens.
+   ========================================================================== */
+
+.navbar {
+  position: sticky; /* stays at the top while you scroll */
+  top: 0;
+  z-index: 50;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Logo/name on the left, hamburger button on the right.
+   flex-wrap lets the menu drop down onto its own row on mobile. */
+.navbar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  min-height: 64px;
+}
+
+.navbar__brand {
+  font-family: var(--font-heading); /* the name works as a logo, so it uses the heading font */
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+/* ---------- Hamburger button (mobile) ---------- */
+
+.navbar__toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  background-color: transparent;
+  border: 2px solid var(--color-primary);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* The three lines in the hamburger icon */
+.navbar__toggle-bar {
+  width: 20px;
+  height: 2px;
+  background-color: var(--color-text);
+}
+
+/* ---------- Menu (mobile: hidden until the button is clicked) ---------- */
+
+.navbar__menu {
+  display: none;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%; /* takes a full row below the brand and button */
+  margin: 0;
+  padding: 0 0 16px;
+  list-style: none;
+}
+
+.navbar__menu.is-open {
+  display: flex;
+}
+
+.navbar__link {
+  display: inline-block;
+  padding: 8px 0;
+  border-bottom: 2px solid transparent;
+  color: var(--color-text);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.navbar__link:hover {
+  color: var(--color-primary-dark);
+}
+
+/* The page you are on gets a golden underline (class added by NavLink) */
+.navbar__link.active {
+  border-bottom-color: var(--color-accent);
+}
+
+/* ---------- Larger screens: menu in a row, no hamburger ---------- */
+
+@media (min-width: 960px) {
+  .navbar__toggle {
+    display: none;
+  }
+
+  .navbar__menu {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 22px;
+    width: auto;
+    padding: 0;
+  }
+}

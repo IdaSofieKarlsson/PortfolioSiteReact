@@ -1,0 +1,228 @@
+/* ==========================================================================
+   index.css - GLOBAL styles
+   Colour scheme, fonts, base typography and small building blocks
+   (container, buttons, tags, cards) that are reused all over the site.
+   Styles for one specific component live in src/Styles/<Component>.css.
+   ========================================================================== */
+
+/* ---------- Theme variables ---------------------------------------------
+   Change a colour here and it changes everywhere on the site. */
+:root {
+  --color-background: #d8e0e6; /* page background (cool grey) */
+  --color-surface: #f7f8f6;    /* cards, navbar, footer */
+  --color-text: #1e150f;       /* main text (dark bark brown) */
+  --color-text-muted: #66544a; /* dates, captions, small print */
+  --color-primary: #487b68;    /* buttons, borders, decorations */
+  --color-primary-dark: #2f5547; /* link text and hover (darker = easier to read) */
+  --color-accent: #f7c48a;     /* golden details (lines, active menu item) */
+  --color-accent-2: #99c2d8;   /* light blue tags */
+  --color-border: #bcc8d0;     /* thin dividers and card borders */
+
+  /* Fonts. The font files are loaded with <link> in index.html */
+  --font-heading: 'Fira Sans', sans-serif;      /* h1 - h6 */
+  --font-body: 'Montserrat', sans-serif;        /* p, li, a and everything else */
+  --font-span: 'Agrave Pro', 'Montserrat', sans-serif; /* span */
+
+  /* Layout */
+  --container-width: 1120px;
+  --gutter: 20px;  /* space left and right of the content, grows on larger screens */
+  --radius: 12px;  /* rounded corners on cards and buttons */
+}
+
+@media (min-width: 640px) {
+  :root {
+    --gutter: 32px;
+  }
+}
+
+/* ---------- Base --------------------------------------------------------- */
+
+/* Make width/height include padding and border, which is much easier to reason about */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Smooth scrolling when you click an anchor link such as "Get in touch" */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ...but not for people who have asked their device for less motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body); /* buttons and form fields inherit this too */
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+/* The #root div is the container React renders into. Making it at least as
+   tall as the screen with a flex column lets <main> grow, so the footer is
+   pushed to the bottom even on short pages. */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+/* ---------- Typography --------------------------------------------------- */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  line-height: 1.2;
+  margin: 0 0 0.5em;
+}
+
+/* clamp(min, preferred, max) makes headings scale smoothly with the screen width */
+h1 {
+  font-size: clamp(2.25rem, 6vw, 3.75rem);
+  font-weight: 700;
+}
+
+h2 {
+  font-size: clamp(1.6rem, 4vw, 2rem);
+  font-weight: 600;
+}
+
+h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+p,
+li,
+a {
+  font-family: var(--font-body);
+}
+
+span {
+  font-family: var(--font-span);
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--color-primary-dark);
+}
+
+a:hover {
+  color: var(--color-text);
+}
+
+/* A clear outline when you navigate with the keyboard (Tab key) */
+:focus-visible {
+  outline: 3px solid var(--color-primary-dark);
+  outline-offset: 3px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ---------- Layout building blocks --------------------------------------- */
+
+/* Centers the content and stops it from getting too wide on big screens */
+.container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+/* A section of a page with space above and below */
+.section {
+  padding: 40px 0 64px;
+}
+
+/* Small golden line used under headings */
+.accent-line {
+  width: 56px;
+  height: 4px;
+  margin: 12px 0 20px;
+  background-color: var(--color-accent);
+  border-radius: 2px;
+}
+
+/* A white box. Used for strength cards, skill groups and project cards. */
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+/* ---------- Buttons ------------------------------------------------------ */
+/* Use together with a modifier, for example:
+   <a className="button button--primary">  or  <button className="button button--outline"> */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px; /* comfortable to tap on a phone */
+  padding: 8px 24px;
+  border: 2px solid var(--color-primary);
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+/* Filled green button */
+.button--primary {
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.button--primary:hover {
+  background-color: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+  color: var(--color-surface);
+}
+
+/* Button with only an outline */
+.button--outline {
+  background-color: transparent;
+  color: var(--color-primary-dark);
+}
+
+.button--outline:hover {
+  background-color: var(--color-surface);
+  color: var(--color-primary-dark);
+}
+
+/* ---------- Tag (small pill, used for technologies and skills) ----------- */
+
+.tag {
+  display: inline-block;
+  padding: 2px 12px;
+  background-color: var(--color-accent-2);
+  border-radius: 999px;
+  color: var(--color-text);
+  font-size: 0.8rem;
+  font-weight: 500;
+}

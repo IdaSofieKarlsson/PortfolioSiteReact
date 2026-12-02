@@ -1,28 +1,66 @@
-.container-profile {
+/* ==========================================================================
+   Profile.css - the hero at the top of the Home page
+   ========================================================================== */
+
+.hero {
+  padding: 56px 0 72px;
+}
+
+/* Text on the left, photo on the right. On narrow screens the photo wraps
+   to its own row (and "order" below puts it above the text). */
+.hero__inner {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   align-items: center;
-  text-align: center;
-  padding: 20px;
+  gap: 40px 64px;
 }
 
-.profile-catchphrase {
-  font-weight: bold;
-  margin-bottom: 10px;
+.hero__text {
+  flex: 1 1 420px;
 }
 
-.profile-title {
-  font-size: 2em;
-  margin-bottom: 10px;
+/* "JUNIOR WEB DEVELOPER · ..." line above the name */
+.hero__catchphrase {
+  display: block;
+  margin-bottom: 16px;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
 }
 
-.profile-description {
-  font-size: 1em;
+.hero__title {
   margin-bottom: 20px;
 }
 
-.profile-image {
-  width: 150px;
-  height: 150px;
+.hero__description {
+  max-width: 34rem;
+  font-size: 1.15rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+/* Round photo with a golden ring around it.
+   The source image is small (94px), so it is shown at a modest size to stay sharp.
+   Use a larger photo if you want a bigger portrait. */
+.hero__image {
+  order: -1; /* on mobile: the photo comes first */
+  width: 180px;
+  height: 180px;
+  border: 6px solid var(--color-surface);
   border-radius: 50%;
+  box-shadow: 0 0 0 5px var(--color-accent);
+  object-fit: cover;
+}
+
+@media (min-width: 800px) {
+  .hero__image {
+    order: 0; /* on larger screens: the photo goes to the right of the text */
+    margin-left: auto;
+  }
 }

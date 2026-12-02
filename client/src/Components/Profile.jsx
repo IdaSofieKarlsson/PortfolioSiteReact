@@ -1,23 +1,32 @@
+import { Link } from 'react-router-dom';
 import profileImg from '../assets/Bild2.png';
 import '../Styles/Profile.css';
 
-function Profile(props) {
-
-    /*
-    let catchphrase = "JUNIOR WEB DEVELOPER · FRONTEND / BACKEND / FULLSTACK";
-    let title = "Ida-Sofie Karlsson";
-    let description = "I build web applications with React, TypeScript and Node.js, backed by years of keeping CEOs, boards and projects organised.";
-    let likeReact = false;
-    */
-
+// The "hero" at the top of the Home page: name, title, short intro and photo.
+// The texts are sent in from Home.jsx as props, so they can be changed there.
+function Profile({ catchphrase, title, description }) {
   return (
-    <div className="container-profile">
-      <span className="profile-catchphrase">{props.catchphrase}</span>
-      <h1 className="profile-title">{props.title}</h1>
-      <p className="profile-description">{props.description}</p>
-      <img  className="profile-image" src={profileImg} alt="Ida-Sofie Karlsson" />
-      <p>{props.likeReact ? "I love React!" : "I hate React."}</p>
-    </div>
+    <section className="hero">
+      <div className="container hero__inner">
+        <div className="hero__text">
+          <span className="hero__catchphrase">{catchphrase}</span>
+          <h1 className="hero__title">{title}</h1>
+          <p className="hero__description">{description}</p>
+
+          <div className="hero__actions">
+            {/* Link is React Router's version of <a>: it changes page without reloading */}
+            <Link to="/portfolio" className="button button--primary">
+              View my projects
+            </Link>
+            <a href="#contact" className="button button--outline">
+              Get in touch
+            </a>
+          </div>
+        </div>
+
+        <img className="hero__image" src={profileImg} alt="Portrait of Ida-Sofie Karlsson" />
+      </div>
+    </section>
   );
 }
 
