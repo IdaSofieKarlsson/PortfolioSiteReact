@@ -30,7 +30,7 @@ function AboutMe() {
         <div className="container">
           <div className="about-text">
             <p>
-              I have 15+ years of working life behind me and am now specialised in fullstack web
+              I have more than 15 years of working life behind me and am now specialised in fullstack web
               development. In 2025 I completed two full-time programmes at Sundsgårdens
               Folkhögskola, one in frontend and one in backend.
             </p>
