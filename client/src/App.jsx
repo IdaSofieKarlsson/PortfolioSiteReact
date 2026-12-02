@@ -29,12 +29,7 @@ function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
-
-      {/* Shown on every page */}
       <Navbar />
-
-      {/* Only this part changes when you click in the menu.
-          Each <Route> connects a web address (path) to a page component. */}
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -44,8 +39,6 @@ function App() {
           <Route path="/work-experience" element={<WorkExperience />} />
         </Routes>
       </main>
-
-      {/* Also shown on every page. The "Get in touch" links scroll down to Contact. */}
       <Contact />
       <Footer />
     </BrowserRouter>
