@@ -9,7 +9,7 @@
   flex-direction: column;
   overflow: hidden; /* clips the image to the rounded corners */
   background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
+  border: 5px solid var(--color-border);
   border-radius: var(--radius);
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }

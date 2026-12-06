@@ -3,6 +3,7 @@
 A responsive personal portfolio website, built with React. It presents my skills, education, work experience and projects as a junior web developer with a background in administration.
 
 **Live site:** https://polite-ground-0b2704910.5.azurestaticapps.net/
+**Domain** https://www.idasofiekarlsson.se/
 **IT CV:** https://idasofiekarlsson.github.io/CV-IT
 
 ## Pages
