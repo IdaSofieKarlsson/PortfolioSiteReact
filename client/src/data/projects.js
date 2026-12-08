@@ -23,12 +23,6 @@
 //   isCollaboration true if you made it together with someone else
 // ---------------------------------------------------------------------------
 
-import console1 from '../assets/js-lesson-1-console.png';
-import console5 from '../assets/js-lesson-5-console.png';
-import console7 from '../assets/js-lesson-7-console.png';
-import code1 from '../assets/js-lesson-1-code.png';
-import code5 from '../assets/js-lesson-5-code.png';
-import code7 from '../assets/js-lesson-7-code.png';
 import portfolioSite from '../assets/portfolioSite.png';
 import knappensYarnShop from '../assets/knappensYarnShop.png';
 import cvIT from '../assets/cvIT.png';
